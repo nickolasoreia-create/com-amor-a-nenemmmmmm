@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pra nenem 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a002b;
+      color: white;
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #ff80c7;
+      text-shadow: 0 0 10px #ff00b3;
+    }
+
+    #typing {
+      font-size: 1.4em;
+      margin: 20px;
+      color: #ffb6e0;
+      max-width: 80%;
+      line-height: 1.5;
+    }
+
+    #loveButton {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff00aa;
+      transition: transform 0.2s;
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #loveButton:hover {
+      transform: scale(1.1);
+    }
+
+    #result {
+      font-size: 24px;
+      color: #ff80c7;
+      margin-top: 30px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .show {
+      opacity: 1 !important;
+    }
+
+    /* Estrelas */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Balões */
+    .balloon {
+      position: absolute;
+      bottom: -50px;
+      width: 40px;
+      height: 60px;
+      background: #ff69b4;
+      border-radius: 50%;
+      animation: float linear forwards;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.6);
+      bottom: -40px;
+      left: 18px;
+    }
+
+    .balloon-text {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: white;
+      white-space: nowrap;
+      background: rgba(0,0,0,0.5);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 1; }
+    }
+
+    /* Pétalas */
+    .petal {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff80c7;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+      opacity: 0.8;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: rotate(45deg) translateY(0); opacity: 1; }
+      100% { transform: rotate(45deg) translateY(100vh) translateX(-50px); opacity: 0; }
+    }
+
+    /* Corações flutuantes ao clicar */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff00aa;
+      user-select: none;
+      animation: rise 3s ease-out forwards;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(2); opacity: 0; }
+    }
+
+    /* Final */
+    #finalMessage {
+      font-size: 2em;
+      color: #ff80c7;
+      margin-top: 30px;
+      opacity: 0;
+      transition: all 1s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Para a nenenzinha 💖</h1>
+  <p id="typing"></p>
+  <button id="loveButton">Clique aqui se você me ama!</button>
+  <p id="result">para de brigar comigo todo dia</p>
+  <div id="finalMessage">deixa eu te comer um pouco amanha? ❤️</div>
+
+  <script>
+    // === Efeito de digitação ===
+    const text = "Sofia, você é a pessoa mais especial do mundo. Cada dia com você é como um sonho em rosa...";
+    let i = 0;
+    const typing = document.getElementById("typing");
+    
+    function type() {
+      if (i < text.length) {
+        typing.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 70);
+      }
+    }
+    type();
+
+    // === Botão fugidio ===
+    const button = document.getElementById("loveButton");
+    const result = document.getElementById("result");
+    const finalMessage = document.getElementById("finalMessage");
+
+    button.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 200);
+      const y = Math.random() * (window.innerHeight - 150);
+      button.style.position = "absolute";
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+    });
+
+    button.addEventListener("click", () => {
+      result.classList.add("show");
+      button.remove();
+      spawnHearts(10);
+      setTimeout(() => {
+        finalMessage.style.opacity = 1;
+      }, 500);
+    });
+
+    // === Gerar estrelas ===
+    function createStars() {
+      for (let i = 0; i < 80; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.width = Math.random() * 3 + "px";
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(star);
+      }
+    }
+
+    // === Balões com mensagens ===
+    const messages = [
+      "Linda!", "Esperta!", "Cheia de amor", "Me faz sorrir", "É minha Sofia", "Única!", "Me encanta", "Perfeita!"
+    ];
+
+    function spawnBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      
+      const size = Math.random() * 20 + 30;
+      balloon.style.width = size + "px";
+      balloon.style.height = size * 1.5 + "px";
+      balloon.style.left = Math.random() * 100 + "vw";
+      
+      const duration = Math.random() * 10 + 15;
+      balloon.style.animationDuration = duration + "s";
+
+      // Mensagem
+      const msg = document.createElement("div");
+      msg.classList.add("balloon-text");
+      msg.innerText = messages[Math.floor(Math.random() * messages.length)];
+      balloon.appendChild(msg);
+
+      document.body.appendChild(balloon);
+
+      // Remove depois
+      setTimeout(() => balloon.remove(), duration * 1000);
+    }
+
+    // === Pétalas de rosa caindo ===
+    function spawnPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.opacity = Math.random() * 0.6 + 0.4;
+      petal.style.width = Math.random() * 15 + 10 + "px";
+      petal.style.height = petal.style.width;
+      
+      const duration = Math.random() * 10 + 10;
+      petal.style.animationDuration = duration + "s";
+
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), duration * 1000);
+    }
+
+    // === Corações ao clicar ===
+    function spawnHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerText = "❤️";
+          heart.style.left = Math.random() * window.innerWidth + "px";
+          heart.style.bottom = "20px";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+
+    // Evento: clique na tela = coração
+    document.body.addEventListener("click", (e) => {
+      if (e.target !== button) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = e.clientX + "px";
+        heart.style.bottom = "20px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    });
+
+    // === Iniciar animações ===
+    createStars();
+    setInterval(spawnBalloon, 2000);
+    setInterval(spawnPetal, 300);
+
+    // Primeiros balões depois de 1s
+    setTimeout(() => {
+      spawnBalloon();
+      spawnPetal();
+    }, 1000);
+  </script>
+</body>
+</html>
